@@ -1,0 +1,2 @@
+[build]
+buildCommand = "mvn package -Dmaven.javadoc.skip=true -Dmaven.source.skip=true"
