@@ -58,11 +58,13 @@ class JokeControllerIntegrationTest {
     }
 
     @Test
-    void getJoke_returns500WhenIndexFileCorrupted() throws Exception {
+    void getJoke_returns200WhenIndexFileCorrupted() throws Exception {
         Files.writeString(indexPath, "not_a_number");
 
         mockMvc.perform(get("/"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.error").exists());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.merge_variables.joke").exists())
+                .andExpect(jsonPath("$.merge_variables.number").exists())
+                .andExpect(jsonPath("$.merge_variables.icon_url").exists());
     }
 }

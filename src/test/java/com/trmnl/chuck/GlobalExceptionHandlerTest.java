@@ -26,29 +26,29 @@ class GlobalExceptionHandlerTest {
     private JokeService jokeService;
 
     @Test
-    void returns500_onJokeReadException() throws Exception {
+    void returns200WithOopsMessage_onJokeReadException() throws Exception {
         given(jokeService.nextJoke()).willThrow(new JokeReadException("test", new IOException()));
 
         mockMvc.perform(get("/"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.error").value("Failed to read joke from storage"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.merge_variables.joke").value("Oops, something went wrong."));
     }
 
     @Test
-    void returns500_onIllegalStateException() throws Exception {
+    void returns200WithOopsMessage_onIllegalStateException() throws Exception {
         given(jokeService.nextJoke()).willThrow(new IllegalStateException("test"));
 
         mockMvc.perform(get("/"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.error").value("Joke repository initialization failed"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.merge_variables.joke").value("Oops, something went wrong."));
     }
 
     @Test
-    void returns500_onUnexpectedException() throws Exception {
+    void returns200WithOopsMessage_onUnexpectedException() throws Exception {
         given(jokeService.nextJoke()).willThrow(new RuntimeException("test"));
 
         mockMvc.perform(get("/"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.error").value("Unexpected error occurred"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.merge_variables.joke").value("Oops, something went wrong."));
     }
 }
