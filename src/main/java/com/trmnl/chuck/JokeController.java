@@ -14,6 +14,7 @@ public class JokeController {
     public TrmnlResponse getJoke() {
 
         Joke joke = jokeService.nextJoke();
+
         return new TrmnlResponse(
                 new TrmnlResponse.MergeVariables(
                         joke.getValue(), joke.getIconUrl(), joke.getNumber())
